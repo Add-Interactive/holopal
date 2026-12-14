@@ -1,9 +1,9 @@
-# HoloPal
+# NexPal
 
 **Give your Muse a body.**
 
 Every Muse user has a brain in a chat tab. Nobody has given it a body — until now.
-HoloPal is a holographic desktop companion by **Add Interactive Studio**: he lives on your
+NexPal is a holographic desktop companion by **Add Interactive Studio**: he lives on your
 desktop, sees your machine, talks with you, works visibly beside you, and wakes up
 somewhere new every morning.
 
@@ -43,7 +43,7 @@ Set `PORT` to change the port. All site files live in `public/`.
 
 ## Media
 
-The Watch section plays `public/media/holopal-explainer.mp4`. The MP4 is a binary,
+The Watch section plays `public/media/nexpal-explainer.mp4`. The MP4 is a binary,
 so it does **not** travel through the Muse connector push route — drop the file
 into `public/media/` and push it with a normal local `git push`. Until it lands,
 the section shows its designed poster/teaser state (that's intentional, not an error).
