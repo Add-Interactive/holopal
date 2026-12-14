@@ -41,6 +41,13 @@ Set `PORT` to change the port. All site files live in `public/`.
 3. `server.js` reads the port from Railway's `PORT` env var automatically.
 4. Generate a domain under the service's Settings → Networking, and you're live.
 
+## Media
+
+The Watch section plays `public/media/holopal-explainer.mp4`. The MP4 is a binary,
+so it does **not** travel through the Muse connector push route — drop the file
+into `public/media/` and push it with a normal local `git push`. Until it lands,
+the section shows its designed poster/teaser state (that's intentional, not an error).
+
 ## Notes
 
 - The hero and world artwork are inline SVG treatments of the real Dec 14, 2026
