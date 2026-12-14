@@ -244,11 +244,12 @@
 
         <div class="panel film-panel">
           <div class="film-copy">
-            <div class="kicker">The film</div>
-            <h2 data-parent="HoloPal in 49 seconds." data-kid="Watch HoloPal do his thing!">HoloPal in 49 seconds.</h2>
-            <p data-parent="The whole idea — a buddy with a body, a new world every morning, an expedition by afternoon — in one short film, narrated by the buddy himself." data-kid="A whole movie about HoloPal — his worlds, his adventures, his birthday parties. He even does the talking!">The whole idea — a buddy with a body, a new world every morning, an expedition by afternoon — in one short film, narrated by the buddy himself.</p>
-            <div class="film-meta">EXPLAINER · 49 SEC · CAPTIONED</div>
+            <div class="kicker">The films</div>
+            <h2 data-parent="Two short films. One buddy." data-kid="Movies! Watch HoloPal do his thing!">Two short films. One buddy.</h2>
+            <p data-parent="The explainer tells the story — a buddy with a body, a new world every morning, an expedition by afternoon. The systems film shows the machine room: the real Task Manager and Network Monitor he works with today, and where he goes next." data-kid="Two whole movies about HoloPal! One tells his story — and he does the talking. The other peeks inside his machine room, at the gauges and gadgets he uses every day.">The explainer tells the story — a buddy with a body, a new world every morning, an expedition by afternoon. The systems film shows the machine room: the real Task Manager and Network Monitor he works with today, and where he goes next.</p>
           </div>
+          <div class="film-grid">
+          <figure class="film-tile">
           <div class="video-frame" id="videoFrame">
             <video id="explainer" controls preload="none" playsinline>
               <source src="media/holopal-explainer.mp4" type="video/mp4">
@@ -282,6 +283,49 @@
               <span class="v-disc"><span class="v-tri">▶</span></span>
               <span class="v-note" id="vNote">▶ The film — 49 seconds, narrated by the buddy himself.</span>
             </button>
+          </div>
+          <figcaption><b>The Explainer</b><span>EXPLAINER · 49 SEC · CAPTIONED</span></figcaption>
+          </figure>
+
+          <figure class="film-tile">
+          <div class="video-frame" id="videoFrame2">
+            <video id="featuresVideo" controls preload="none" playsinline>
+              <source src="media/holopal-features.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="v-overlay" id="vOverlay2" aria-label="Play the HoloPal systems film">
+              <svg class="v-poster" viewBox="0 0 800 450" aria-hidden="true">
+                <rect width="800" height="450" fill="#04101c"/>
+                <g fill="none" stroke="rgba(0,229,255,.35)" stroke-width="1.5">
+                  <circle cx="212" cy="176" r="86"/>
+                  <circle cx="212" cy="176" r="62" stroke="rgba(0,229,255,.18)"/>
+                  <circle cx="560" cy="168" r="70" stroke="rgba(0,229,255,.22)"/>
+                </g>
+                <g stroke="#37e6ff" stroke-width="3" stroke-linecap="round">
+                  <path d="M212 176 L166 122" />
+                  <path d="M212 176 L252 138" stroke="#ffb84d"/>
+                  <path d="M212 176 L268 190" stroke="#4dffa6"/>
+                </g>
+                <circle cx="212" cy="176" r="9" fill="#aef7ff"/>
+                <g font-family="monospace" font-size="15" fill="#8ff4ff">
+                  <text x="140" y="300">CPU 41%</text>
+                  <text x="236" y="300" fill="#ffb84d">GPU 62°</text>
+                  <text x="470" y="272" fill="#7fb2c2">▲ 84 Mb/s</text>
+                  <text x="470" y="296" fill="#7fb2c2">▼ 412 Mb/s</text>
+                </g>
+                <g stroke="rgba(0,229,255,.4)" stroke-width="1.4">
+                  <path d="M560 168 L640 108 M560 168 L486 116 M560 168 L636 226"/>
+                </g>
+                <g fill="#37e6ff">
+                  <circle cx="640" cy="108" r="5"/><circle cx="486" cy="116" r="5"/><circle cx="636" cy="226" r="5"/>
+                </g>
+                <text x="400" y="392" text-anchor="middle" font-family="monospace" font-size="21" letter-spacing="4" fill="#8ff4ff">HOLOPAL · THE SYSTEM</text>
+              </svg>
+              <span class="v-disc"><span class="v-tri">▶</span></span>
+              <span class="v-note" id="vNote2">▶ The systems film — the machine room, and the road ahead.</span>
+            </button>
+          </div>
+          <figcaption><b>The System — features today, and where he goes next</b><span>SYSTEMS FILM · TASK MANAGER · NETWORK MONITOR · THE ROAD AHEAD</span></figcaption>
+          </figure>
           </div>
         </div>
 
