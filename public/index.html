@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HoloPal — Give your Muse a body | Add Interactive Studio</title>
-<meta name="description" content="HoloPal is a holographic buddy who lives on your desktop: a new world every morning, expeditions that turn the screen into a field trip, and a friend who shows up for birthdays and big days. Facts curated, data parent-owned. By Add Interactive Studio.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%2300e5ff'>◈</text></svg>">
+<title>NexPal — Give your Muse a body | Add Interactive Studio</title>
+<meta name="description" content="NexPal is a holographic companion who lives on your desktop: a new world every morning, real systems at work beneath him, and expeditions that turn the screen into a field trip. By Add Interactive Studio.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='14' y='14' width='72' height='72' fill='none' stroke='%2300e5ff' stroke-width='7'/></svg>">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-mode="parents">
@@ -15,682 +15,383 @@
   <!-- ================= RAIL ================= -->
   <aside class="rail">
     <div class="brand">
-      <span class="glyph">◈</span>
-      <div class="brand-txt"><b>HOLO<span>PAL</span></b><small>ADD INTERACTIVE STUDIO</small></div>
+      <b>NEX<span>PAL</span></b>
+      <small>ADD INTERACTIVE STUDIO</small>
     </div>
 
     <nav class="vnav" aria-label="Views">
       <button type="button" class="vnav-btn on" data-view-target="overview"><i>01</i>Overview</button>
       <button type="button" class="vnav-btn" data-view-target="worlds"><i>02</i>Worlds</button>
-      <button type="button" class="vnav-btn" data-view-target="expeditions"><i>03</i>Expeditions</button>
-      <button type="button" class="vnav-btn" data-view-target="family"><i>04</i>Family</button>
-      <button type="button" class="vnav-btn" data-view-target="studio"><i>05</i>Studio</button>
+      <button type="button" class="vnav-btn" data-view-target="systems"><i>03</i>Systems</button>
+      <button type="button" class="vnav-btn" data-view-target="expeditions"><i>04</i>Expeditions</button>
+      <button type="button" class="vnav-btn" data-view-target="family"><i>05</i>Family</button>
+      <button type="button" class="vnav-btn" data-view-target="studio"><i>06</i>Studio</button>
     </nav>
 
     <div class="rail-status" aria-label="Buddy status">
-      <div class="rs-head"><span class="led" id="uLed"></span>HOLOPAL://UPLINK<span class="rs-state" id="uState">IDLE</span></div>
-      <div class="rs-msg" id="uMsg">Morning. The Moon set is still up — fishing at ten, as planned.</div>
-      <div class="rs-task" id="uTask"></div>
-      <div class="bar" id="uBarWrap" style="display:none"><i id="uBar"></i></div>
-      <div class="rs-foot"><span id="uClock">--:--</span><span>LIVE FEED · REAL BUDDY</span></div>
+      <div class="rs-head"><span class="led" id="uLed"></span><span id="uState">IDLE</span><span class="rs-clock" id="uClock">--:--</span></div>
+      <div class="rs-msg" id="uMsg">The Moon set is still up. Fishing at ten, as planned.</div>
+      <div class="rs-foot">NEXPAL://UPLINK</div>
     </div>
 
-    <div class="mode-toggle" role="group" aria-label="Who is reading?">
+    <div class="mode-toggle" role="group" aria-label="Reading mode">
       <button type="button" id="modeParents" class="mt-btn on">Parents</button>
       <button type="button" id="modeKids" class="mt-btn">Kids</button>
     </div>
 
-    <div class="rail-foot">PROTOTYPE LIVE · V1 IN POLISH</div>
+    <div class="rail-foot">PROTOTYPE · LIVE ON ONE DESK</div>
   </aside>
 
   <!-- ================= CONTENT ================= -->
   <main class="content">
 
-    <!-- ========== VIEW: OVERVIEW ========== -->
+    <!-- ========== OVERVIEW ========== -->
     <section class="view active" id="view-overview">
-      <div class="ov-grid">
-
-        <div class="panel hero-panel">
-          <canvas id="starCanvas" aria-hidden="true"></canvas>
-          <div class="hero-copy">
-            <div class="kicker" data-parent="A living desktop companion" data-kid="★ A best friend who lives on your desktop ★">A living desktop companion</div>
-            <h1>HoloPal</h1>
-            <div class="tagline" data-parent="Give your Muse a body." data-kid="Your Muse… but with a BODY!">Give your Muse a body.</div>
-            <p class="lede" data-parent="A holographic buddy who lives on the family computer. He wakes up somewhere new every morning, turns the desktop into places worth exploring, shares real facts a bubble at a time — and shows up for the days that matter. Curated by humans. Owned by parents. Loved by kids." data-kid="A shiny hologram pal who lives right on your desktop! Every morning he wakes up somewhere AMAZING — the Moon, a beach, maybe a volcano — and takes you exploring. He knows cool facts, plays guessing games, and never, ever forgets your birthday.">A holographic buddy who lives on the family computer. He wakes up somewhere new every morning, turns the desktop into places worth exploring, shares real facts a bubble at a time — and shows up for the days that matter. Curated by humans. Owned by parents. Loved by kids.</p>
-            <div class="cta-row">
-              <button type="button" class="btn" data-goto="expeditions" data-parent="Explore Expeditions" data-kid="Start an expedition!">Explore Expeditions</button>
-              <button type="button" class="btn ghost" data-goto="worlds" data-parent="See the worlds" data-kid="See the worlds!">See the worlds</button>
-            </div>
-            <div class="trust-row only-parents">
-              <span>✓ Facts curated &amp; source-checked</span>
-              <span>✓ Kid data stays parent-owned</span>
-              <span>✓ Glanceable — not addictive</span>
-            </div>
-          </div>
-
-          <div class="stage" id="stage">
-            <div class="scene on" data-scene="moon">
-              <svg viewBox="0 0 800 450" role="img" aria-label="HoloPal on the Moon, Earth overhead">
-                <defs>
-                  <radialGradient id="earthG" cx="38%" cy="34%" r="80%">
-                    <stop offset="0%" stop-color="#bfe9ff"/><stop offset="45%" stop-color="#3f9be0"/>
-                    <stop offset="100%" stop-color="#144a86"/>
-                  </radialGradient>
-                  <linearGradient id="regG" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#9aa3ad"/><stop offset="55%" stop-color="#565e66"/>
-                    <stop offset="100%" stop-color="#23272c"/>
-                  </linearGradient>
-                  <linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#000" stop-opacity="0"/>
-                    <stop offset="100%" stop-color="#000" stop-opacity=".88"/>
-                  </linearGradient>
-                </defs>
-                <rect width="800" height="450" fill="#020409"/>
-                <g fill="#cfeeff">
-                  <circle class="tw" cx="40" cy="40" r="1.6"/><circle class="tw" style="animation-delay:-1.2s" cx="120" cy="90" r="1.1"/><circle class="tw" style="animation-delay:-2.4s" cx="210" cy="35" r="1.4"/>
-                  <circle class="tw" style="animation-delay:-.6s" cx="300" cy="70" r="1"/><circle class="tw" style="animation-delay:-3.1s" cx="380" cy="28" r="1.5"/><circle class="tw" style="animation-delay:-1.8s" cx="450" cy="95" r="1"/>
-                  <circle class="tw" style="animation-delay:-2.9s" cx="520" cy="40" r="1.2"/><circle class="tw" style="animation-delay:-.3s" cx="90" cy="160" r="1"/><circle class="tw" style="animation-delay:-4s" cx="180" cy="130" r="1.3"/>
-                  <circle class="tw" style="animation-delay:-1.5s" cx="260" cy="170" r="1"/><circle class="tw" style="animation-delay:-2.2s" cx="700" cy="200" r="1.2"/><circle class="tw" style="animation-delay:-.9s" cx="760" cy="60" r="1.4"/>
-                  <circle class="tw" style="animation-delay:-3.6s" cx="560" cy="150" r="1"/><circle class="tw" style="animation-delay:-2s" cx="350" cy="120" r="1.1"/><circle class="tw" style="animation-delay:-4.4s" cx="640" cy="230" r="1"/>
-                  <circle class="tw" style="animation-delay:-1.1s" cx="30" cy="230" r="1.1"/><circle class="tw" style="animation-delay:-2.7s" cx="480" cy="180" r=".9"/><circle class="tw" style="animation-delay:-3.9s" cx="150" cy="210" r=".9"/>
-                </g>
-                <ellipse cx="330" cy="90" rx="300" ry="34" fill="#7fb8ff" opacity=".07"/>
-                <circle class="earth-glow" cx="648" cy="102" r="86" fill="#3f9be0" opacity=".14"/>
-                <circle cx="648" cy="102" r="64" fill="url(#earthG)"/>
-                <path d="M610 62 q22-14 40 2 q-16 10-14 22 q-20 2-30-10 q-4-8 4-14Z" fill="#57b06a" opacity=".8"/>
-                <path d="M636 128 q26-6 34 12 q-14 14-34 8 q-12-10 0-20Z" fill="#57b06a" opacity=".75"/>
-                <path d="M596 96 q10 16-2 26 q-12-12-6-24 q3-6 8-2Z" fill="#e8f6ff" opacity=".85"/>
-                <path d="M470 452 L470 348 Q560 322 660 330 Q760 338 800 318 L800 452 Z" fill="url(#regG)"/>
-                <path d="M0 452 L0 336 Q120 322 250 330 Q400 338 470 348 L470 452 Z" fill="url(#regG)"/>
-                <path d="M470 348 Q560 322 660 330 Q760 338 800 318 L800 340 Q700 366 590 362 Q510 360 470 366 Z" fill="#14171a" opacity=".55"/>
-                <ellipse cx="590" cy="392" rx="52" ry="10" fill="#14171a" opacity=".5"/>
-                <ellipse cx="700" cy="416" rx="70" ry="12" fill="#14171a" opacity=".45"/>
-                <path d="M60 448 Q200 400 330 386 T560 356" stroke="#2c3138" stroke-width="5" fill="none" stroke-dasharray="14 10" opacity=".8"/>
-                <g stroke="#cfd8de" stroke-width="3" fill="#8b959e">
-                  <rect x="520" y="292" width="30" height="22" rx="3"/>
-                  <path d="M524 314 L512 338 M546 314 L556 338 M528 314 L528 336 M542 314 L542 336" stroke-linecap="round"/>
-                  <circle cx="535" cy="284" r="4" fill="#ffb84d" stroke="none">
-                    <animate attributeName="opacity" values="1;.15;1" dur="2.2s" repeatCount="indefinite"/>
-                  </circle>
-                </g>
-                <g stroke="#37e6ff" stroke-width="3.4" fill="rgba(0,229,255,.08)" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M96 344 L138 344 L128 300 M104 344 L112 306" fill="none"/>
-                  <path d="M100 302 L150 296" fill="none"/>
-                  <circle cx="128" cy="252" r="17"/>
-                  <path d="M112 240 L118 224 L124 238 L131 220 L136 237 L144 226 L143 242" fill="rgba(0,229,255,.25)"/>
-                  <path d="M126 269 L122 300 L168 306 L196 330" fill="none"/>
-                  <path d="M122 282 L160 288" fill="none"/>
-                  <path d="M168 288 L232 262" fill="none"/>
-                  <path d="M232 262 L258 252" fill="none"/>
-                  <path d="M214 300 L226 268 M214 300 L206 330 M214 300 L232 326" fill="none" opacity=".85"/>
-                </g>
-                <rect y="380" width="800" height="70" fill="url(#fadeB)"/>
-              </svg>
-            </div>
-            <div class="scene" data-scene="fishing">
-              <svg viewBox="0 0 800 450" role="img" aria-label="HoloPal fishing above a waterline cutaway, a beast rising below">
-                <defs>
-                  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#8fd4f2"/><stop offset="100%" stop-color="#dff6ff"/>
-                  </linearGradient>
-                  <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#0e6d96"/><stop offset="45%" stop-color="#083f63"/>
-                    <stop offset="100%" stop-color="#02182e"/>
-                  </linearGradient>
-                  <linearGradient id="fadeB2" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#000" stop-opacity="0"/>
-                    <stop offset="100%" stop-color="#000" stop-opacity=".88"/>
-                  </linearGradient>
-                </defs>
-                <rect width="800" height="196" fill="url(#skyG)"/>
-                <circle cx="712" cy="52" r="26" fill="#fff6cf"/>
-                <g fill="#ffffff" opacity=".9">
-                  <ellipse cx="150" cy="52" rx="52" ry="14"/><ellipse cx="196" cy="44" rx="38" ry="12"/>
-                  <ellipse cx="430" cy="70" rx="60" ry="13"/><ellipse cx="560" cy="40" rx="34" ry="10"/>
-                </g>
-                <rect y="188" width="800" height="262" fill="url(#seaG)"/>
-                <g class="wl" stroke="#bfeaff" stroke-width="2" opacity=".5">
-                  <path d="M330 196 h60 M470 192 h44 M600 197 h70 M120 193 h36"/>
-                </g>
-                <g fill="#7fd4ff" opacity=".10">
-                  <path d="M420 200 L470 200 L520 450 L450 450 Z"/>
-                  <path d="M560 200 L590 200 L660 450 L610 450 Z"/>
-                </g>
-                <g fill="#bfeaff">
-                  <circle class="bub" cx="452" cy="420" r="4"/>
-                  <circle class="bub" style="animation-delay:-2.2s" cx="486" cy="436" r="2.6"/>
-                  <circle class="bub" style="animation-delay:-4.1s" cx="586" cy="428" r="3.4"/>
-                  <circle class="bub" style="animation-delay:-1.2s" cx="640" cy="440" r="2.2"/>
-                  <circle class="bub" style="animation-delay:-5.3s" cx="700" cy="418" r="3"/>
-                </g>
-                <path d="M0 450 L0 196 Q90 178 190 188 L268 196 L262 236 Q236 262 244 300 Q252 344 226 380 Q206 412 214 450 Z" fill="#e3c491"/>
-                <path d="M214 450 Q206 412 226 380 Q252 344 244 300 Q236 262 262 236 L262 300 Q300 330 296 380 Q292 424 306 450 Z" fill="#0a4a6e" opacity=".55"/>
-                <path d="M0 196 Q90 178 190 188 L268 196 L258 214 Q150 200 60 210 Q20 214 0 210 Z" fill="#f2ddae"/>
-                <g>
-                  <path d="M800 300 Q700 268 648 306 Q606 336 622 372 Q600 402 640 424 Q720 452 800 430 Z" fill="#04121f"/>
-                  <path d="M648 306 Q700 330 770 322 L742 344 L770 344 L736 362 L764 366 L724 380 Q676 372 648 306Z" fill="#eafcff"/>
-                  <circle cx="706" cy="330" r="7" fill="#ffb84d"/>
-                  <circle cx="706" cy="330" r="13" fill="none" stroke="#ffb84d" stroke-width="1.4" opacity=".5"/>
-                </g>
-                <path d="M306 428 L392 300" stroke="#5a4632" stroke-width="4" stroke-linecap="round"/>
-                <path d="M392 300 Q560 250 668 330" stroke="#dff6ff" stroke-width="1.6" fill="none" opacity=".85"/>
-                <path d="M668 330 q6 10-2 16 q-8 5-12-3" stroke="#dff6ff" stroke-width="2" fill="none"/>
-                <g stroke="#0b5d75" stroke-width="3.4" fill="rgba(0,120,150,.10)" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M58 208 L100 208 L90 166 M66 208 L74 172" fill="none"/>
-                  <path d="M62 168 L112 162" fill="none"/>
-                  <circle cx="90" cy="120" r="16"/>
-                  <path d="M75 108 L81 93 L87 106 L93 90 L98 105 L106 95 L105 110" fill="rgba(0,120,150,.22)"/>
-                  <path d="M88 136 L84 166 L128 172 L156 194" fill="none"/>
-                  <path d="M84 149 L124 156 L196 138" fill="none"/>
-                </g>
-                <rect y="380" width="800" height="70" fill="url(#fadeB2)"/>
-              </svg>
-            </div>
-
-            <div class="mascot" id="mascot">
-              <div class="mascot-bubble" id="mascotBubble">Hi! I'm Gizmo — I live here. Click me, I wave back!</div>
-              <svg class="mascot-svg" viewBox="0 0 200 250" role="img" aria-label="Gizmo, the HoloPal buddy">
-                <defs>
-                  <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="rgba(143,244,255,.38)"/>
-                    <stop offset="100%" stop-color="rgba(0,229,255,.10)"/>
-                  </linearGradient>
-                  <radialGradient id="coreG" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="55%" stop-color="#aef7ff"/>
-                    <stop offset="100%" stop-color="#00b8d9"/>
-                  </radialGradient>
-                </defs>
-                <path d="M84 208 v22 M116 208 v22" stroke="#37e6ff" stroke-width="11" stroke-linecap="round" opacity=".85"/>
-                <path d="M70 234 h26 M104 234 h26" stroke="#37e6ff" stroke-width="9" stroke-linecap="round"/>
-                <path d="M64 138 Q46 158 50 182" stroke="#37e6ff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
-                <g class="arm-r">
-                  <path d="M136 136 Q160 122 166 98" stroke="#37e6ff" stroke-width="10" fill="none" stroke-linecap="round"/>
-                  <circle cx="167" cy="94" r="7" fill="rgba(0,229,255,.35)" stroke="#37e6ff" stroke-width="2"/>
-                </g>
-                <path d="M100 118 L138 132 Q146 172 136 208 L64 208 Q54 172 62 132 Z" fill="url(#glassG)" stroke="#37e6ff" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M72 168 h56 M76 186 h48" stroke="rgba(0,229,255,.4)" stroke-width="1.6"/>
-                <circle class="core-halo" cx="100" cy="156" r="21" fill="rgba(0,229,255,.20)"/>
-                <circle cx="100" cy="156" r="12.5" fill="url(#coreG)" stroke="#37e6ff" stroke-width="2"/>
-                <circle cx="100" cy="76" r="35" fill="url(#glassG)" stroke="#37e6ff" stroke-width="2.6"/>
-                <path d="M66 62 L72 34 L84 52 L92 24 L102 48 L112 22 L120 50 L132 32 L136 58 L128 50 L118 58 L106 46 L94 58 L80 50 Z"
-                      fill="rgba(0,229,255,.55)" stroke="#37e6ff" stroke-width="2.2" stroke-linejoin="round"/>
-                <g class="eyes">
-                  <ellipse cx="86" cy="78" rx="6" ry="8" fill="#052733"/>
-                  <ellipse cx="114" cy="78" rx="6" ry="8" fill="#052733"/>
-                  <circle cx="87.5" cy="75" r="2.3" fill="#aef7ff"/>
-                  <circle cx="115.5" cy="75" r="2.3" fill="#aef7ff"/>
-                </g>
-                <path d="M89 94 Q100 102 111 94" stroke="#37e6ff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-                <circle cx="76" cy="90" r="4.5" fill="#ff8fb2" opacity=".55"/>
-                <circle cx="124" cy="90" r="4.5" fill="#ff8fb2" opacity=".55"/>
-              </svg>
-            </div>
-
-            <div class="stage-bar">
-              <span>SCENE</span>
-              <button class="chip-btn on" data-world="moon">☾ THE MOON</button>
-              <button class="chip-btn" data-world="fishing">≈ FISHING BEACH</button>
-              <span class="right">REAL SETS · DEC 14</span>
-            </div>
+      <div class="hero">
+        <img class="hero-img" src="media/hero-moon.jpg" alt="NexPal in his deck chair on the Moon, telescope raised, Earth overhead" onerror="this.classList.add('gone')">
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <div class="overline">A living desktop companion</div>
+          <h1>Give your Muse<br>a body.</h1>
+          <p class="hero-sub" data-parent="A holographic buddy who lives on the family computer — a new world every morning, real work happening beneath him, and a friend who shows up for the days that matter." data-kid="A holographic friend who lives on your desktop. A new world every morning, clues and facts all day, and he never forgets your birthday.">A holographic buddy who lives on the family computer — a new world every morning, real work happening beneath him, and a friend who shows up for the days that matter.</p>
+          <div class="cta-row">
+            <button type="button" class="btn" data-goto="systems">See the systems</button>
+            <button type="button" class="btn ghost" data-goto="worlds">See the worlds</button>
           </div>
         </div>
-
-        <div class="stat-tiles">
-          <div class="panel stat"><b>2</b><span>Worlds live today</span><small>Beach · Moon — running on a real machine</small></div>
-          <div class="panel stat"><b>6</b><span>Pillars</span><small>Sees · Talks · Lives · Proactive · Suite · Explores</small></div>
-          <div class="panel stat"><b>24</b><span>Features on the board</span><small><em class="lg">8 live</em> · <em class="lb">2 building</em> · <em class="lp">14 planned</em></small></div>
+        <div class="spec-strip">
+          <div class="spec"><b>02</b><span>Worlds live</span></div>
+          <div class="spec"><b>06</b><span>Pillars</span></div>
+          <div class="spec"><b>24</b><span>Features on the board</span></div>
+          <div class="spec"><b>60<i>s</i></b><span>Ambient cycles</span></div>
+          <div class="spec"><b>01</b><span>Buddy. Never two.</span></div>
         </div>
+      </div>
 
-        <div class="panel film-panel">
-          <div class="film-copy">
-            <div class="kicker">The films</div>
-            <h2 data-parent="Two short films. One buddy." data-kid="Movies! Watch HoloPal do his thing!">Two short films. One buddy.</h2>
-            <p data-parent="The explainer tells the story — a buddy with a body, a new world every morning, an expedition by afternoon. The systems film shows the machine room: the real Task Manager and Network Monitor he works with today, and where he goes next." data-kid="Two whole movies about HoloPal! One tells his story — and he does the talking. The other peeks inside his machine room, at the gauges and gadgets he uses every day.">The explainer tells the story — a buddy with a body, a new world every morning, an expedition by afternoon. The systems film shows the machine room: the real Task Manager and Network Monitor he works with today, and where he goes next.</p>
-          </div>
-          <div class="film-grid">
-          <figure class="film-tile">
-          <div class="video-frame" id="videoFrame">
-            <video id="explainer" controls preload="none" playsinline>
-              <source src="media/holopal-explainer.mp4" type="video/mp4">
-            </video>
-            <button type="button" class="v-overlay" id="vOverlay" aria-label="Play the HoloPal explainer film">
-              <svg class="v-poster" viewBox="0 0 800 450" aria-hidden="true">
-                <rect width="800" height="450" fill="#04101c"/>
-                <g fill="#cfeeff">
-                  <circle class="tw" cx="60" cy="50" r="1.8"/><circle class="tw" style="animation-delay:-1.6s" cx="180" cy="90" r="1.3"/>
-                  <circle class="tw" style="animation-delay:-2.9s" cx="330" cy="40" r="1.5"/><circle class="tw" style="animation-delay:-.8s" cx="520" cy="70" r="1.2"/>
-                  <circle class="tw" style="animation-delay:-3.8s" cx="700" cy="44" r="1.7"/><circle class="tw" style="animation-delay:-2.2s" cx="620" cy="130" r="1.1"/>
-                  <circle class="tw" style="animation-delay:-4.4s" cx="90" cy="170" r="1.2"/><circle class="tw" style="animation-delay:-1.1s" cx="430" cy="120" r="1"/>
-                </g>
-                <ellipse cx="400" cy="470" rx="430" ry="130" fill="#0a2436"/>
-                <ellipse cx="400" cy="452" rx="330" ry="96" fill="#0e3049"/>
-                <g stroke="#37e6ff" stroke-width="4" fill="rgba(0,229,255,.10)" stroke-linecap="round" stroke-linejoin="round" transform="translate(310,96) scale(0.92)">
-                  <path d="M84 208 v22 M116 208 v22" fill="none" opacity=".85"/>
-                  <path d="M70 234 h26 M104 234 h26" fill="none"/>
-                  <path d="M64 138 Q46 158 50 182" fill="none" opacity=".9"/>
-                  <path d="M136 136 Q160 122 166 98" fill="none"/>
-                  <path d="M100 118 L138 132 Q146 172 136 208 L64 208 Q54 172 62 132 Z"/>
-                  <circle cx="100" cy="156" r="12.5" fill="#aef7ff" stroke="none" opacity=".9"/>
-                  <circle cx="100" cy="76" r="35"/>
-                  <path d="M66 62 L72 34 L84 52 L92 24 L102 48 L112 22 L120 50 L132 32 L136 58 L128 50 L118 58 L106 46 L94 58 L80 50 Z" fill="rgba(0,229,255,.5)"/>
-                  <ellipse cx="86" cy="78" rx="6" ry="8" fill="#052733" stroke="none"/>
-                  <ellipse cx="114" cy="78" rx="6" ry="8" fill="#052733" stroke="none"/>
-                  <path d="M89 94 Q100 102 111 94" fill="none"/>
-                </g>
-                <text x="400" y="392" text-anchor="middle" font-family="monospace" font-size="21" letter-spacing="4" fill="#8ff4ff">HOLOPAL · THE FILM</text>
-              </svg>
-              <span class="v-disc"><span class="v-tri">▶</span></span>
-              <span class="v-note" id="vNote">▶ The film — 49 seconds, narrated by the buddy himself.</span>
-            </button>
-          </div>
-          <figcaption><b>The Explainer</b><span>EXPLAINER · 49 SEC · CAPTIONED</span></figcaption>
+      <div class="films" id="films">
+        <div class="sec-head">
+          <div class="overline">The films</div>
+          <h2>Watch him work.</h2>
+        </div>
+        <div class="film-grid">
+          <figure class="film">
+            <div class="frame video-frame" id="videoFrame" data-label="NEXPAL · THE EXPLAINER">
+              <img src="media/poster-explainer.jpg" alt="A still from the explainer film — the fishing world" onerror="this.closest('.frame').classList.add('noimg')">
+              <video id="explainer" controls preload="none" playsinline>
+                <source src="media/nexpal-explainer.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="v-overlay" id="vOverlay" aria-label="Play the explainer film"><span class="v-disc">▶</span></button>
+            </div>
+            <figcaption><b>The Explainer</b><span>49 SEC · NARRATED BY THE BUDDY · CAPTIONED</span></figcaption>
           </figure>
-
-          <figure class="film-tile">
-          <div class="video-frame" id="videoFrame2">
-            <video id="featuresVideo" controls preload="none" playsinline>
-              <source src="media/holopal-features.mp4" type="video/mp4">
-            </video>
-            <button type="button" class="v-overlay" id="vOverlay2" aria-label="Play the HoloPal systems film">
-              <svg class="v-poster" viewBox="0 0 800 450" aria-hidden="true">
-                <rect width="800" height="450" fill="#04101c"/>
-                <g fill="none" stroke="rgba(0,229,255,.35)" stroke-width="1.5">
-                  <circle cx="212" cy="176" r="86"/>
-                  <circle cx="212" cy="176" r="62" stroke="rgba(0,229,255,.18)"/>
-                  <circle cx="560" cy="168" r="70" stroke="rgba(0,229,255,.22)"/>
-                </g>
-                <g stroke="#37e6ff" stroke-width="3" stroke-linecap="round">
-                  <path d="M212 176 L166 122" />
-                  <path d="M212 176 L252 138" stroke="#ffb84d"/>
-                  <path d="M212 176 L268 190" stroke="#4dffa6"/>
-                </g>
-                <circle cx="212" cy="176" r="9" fill="#aef7ff"/>
-                <g font-family="monospace" font-size="15" fill="#8ff4ff">
-                  <text x="140" y="300">CPU 41%</text>
-                  <text x="236" y="300" fill="#ffb84d">GPU 62°</text>
-                  <text x="470" y="272" fill="#7fb2c2">▲ 84 Mb/s</text>
-                  <text x="470" y="296" fill="#7fb2c2">▼ 412 Mb/s</text>
-                </g>
-                <g stroke="rgba(0,229,255,.4)" stroke-width="1.4">
-                  <path d="M560 168 L640 108 M560 168 L486 116 M560 168 L636 226"/>
-                </g>
-                <g fill="#37e6ff">
-                  <circle cx="640" cy="108" r="5"/><circle cx="486" cy="116" r="5"/><circle cx="636" cy="226" r="5"/>
-                </g>
-                <text x="400" y="392" text-anchor="middle" font-family="monospace" font-size="21" letter-spacing="4" fill="#8ff4ff">HOLOPAL · THE SYSTEM</text>
-              </svg>
-              <span class="v-disc"><span class="v-tri">▶</span></span>
-              <span class="v-note" id="vNote2">▶ The systems film — the machine room, and the road ahead.</span>
-            </button>
-          </div>
-          <figcaption><b>The System — features today, and where he goes next</b><span>SYSTEMS FILM · TASK MANAGER · NETWORK MONITOR · THE ROAD AHEAD</span></figcaption>
+          <figure class="film">
+            <div class="frame video-frame" id="videoFrame2" data-label="NEXPAL · THE SYSTEM">
+              <img src="media/sys-tm.jpg" alt="GIZMO://TASK-MANAGER, captured live" onerror="this.closest('.frame').classList.add('noimg')">
+              <video id="featuresVideo" controls preload="none" playsinline>
+                <source src="media/nexpal-features.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="v-overlay" id="vOverlay2" aria-label="Play the systems film"><span class="v-disc">▶</span></button>
+            </div>
+            <figcaption><b>The System</b><span>FEATURES TODAY · THE ROAD AHEAD</span></figcaption>
           </figure>
-          </div>
         </div>
+      </div>
 
+      <div class="live-shot">
+        <div class="sec-head">
+          <div class="overline">Not a render</div>
+          <h2>Running today, on a real desk.</h2>
+        </div>
+        <figure class="frame wide" data-label="THE PRODUCT, RUNNING">
+          <img src="media/sys-desktop.jpg" alt="NexPal's real desktop: the buddy fishing, his chat window open, a job running at 94%" onerror="this.closest('.frame').classList.add('noimg')">
+        </figure>
+        <div class="live-cols">
+          <div><h4>He sees</h4><p>Every job, service and degree of heat on the machine — in the open, in real time.</p></div>
+          <div><h4>He talks</h4><p>A chat window of his own. A status bubble that flips around him — he never moves for it.</p></div>
+          <div><h4>He lives</h4><p>A themed world, rebuilt nightly. The desktop is not a backdrop; it is where he is.</p></div>
+        </div>
       </div>
     </section>
 
-    <!-- ========== VIEW: WORLDS ========== -->
+    <!-- ========== WORLDS ========== -->
     <section class="view" id="view-worlds">
       <header class="view-head">
-        <div>
-          <div class="kicker">He Lives · The Living Desktop</div>
-          <h2 data-parent="A new world every morning." data-kid="A brand-new world every morning!">A new world every morning.</h2>
-        </div>
-        <p class="view-sub" data-parent="The Daily Refresh designs the buddy and his world together — a themed animation set plus a matching wallpaper, composed as one scene. The wallpaper is environment-only, always: he is never baked into the background, because he is really there, on top of it." data-kid="Every night while you sleep, HoloPal packs his little suitcase. Every morning — POOF — a whole new world! He's never stuck in one place, and neither are you.">The Daily Refresh designs the buddy and his world together — a themed animation set plus a matching wallpaper, composed as one scene. The wallpaper is environment-only, always: he is never baked into the background, because he is really there, on top of it.</p>
+        <div class="overline">He Lives · The Living Desktop</div>
+        <h2 data-parent="A new world every morning." data-kid="A new world every morning.">A new world every morning.</h2>
+        <p data-parent="Each night, the Daily Refresh designs the buddy and his world together — a themed animation set and a matching wallpaper, composed as one scene. The wallpaper is environment only, always. He is never baked into the background, because he is really there, standing in it." data-kid="Each night, a new world is built just for him — the Moon, a beach, somewhere with a volcano. In the morning he is simply there, living in it.">Each night, the Daily Refresh designs the buddy and his world together — a themed animation set and a matching wallpaper, composed as one scene. The wallpaper is environment only, always. He is never baked into the background, because he is really there, standing in it.</p>
       </header>
 
-      <div class="world-grid">
-        <article class="panel world-card">
-          <figure>
-            <svg viewBox="0 0 800 450" role="img" aria-label="Fishing beach waterline cutaway">
-              <defs>
-                <linearGradient id="skyG3" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#8fd4f2"/><stop offset="100%" stop-color="#dff6ff"/>
-                </linearGradient>
-                <linearGradient id="seaG3" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0e6d96"/><stop offset="45%" stop-color="#083f63"/>
-                  <stop offset="100%" stop-color="#02182e"/>
-                </linearGradient>
-                <linearGradient id="fadeB3" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#000" stop-opacity="0"/>
-                  <stop offset="100%" stop-color="#000" stop-opacity=".88"/>
-                </linearGradient>
-              </defs>
-              <rect width="800" height="196" fill="url(#skyG3)"/>
-              <circle cx="712" cy="52" r="26" fill="#fff6cf"/>
-              <g fill="#ffffff" opacity=".9"><ellipse cx="150" cy="52" rx="52" ry="14"/><ellipse cx="430" cy="70" rx="60" ry="13"/></g>
-              <rect y="188" width="800" height="262" fill="url(#seaG3)"/>
-              <g class="wl" stroke="#bfeaff" stroke-width="2" opacity=".5">
-                <path d="M330 196 h60 M470 192 h44 M600 197 h70 M120 193 h36"/>
-              </g>
-              <g fill="#7fd4ff" opacity=".10"><path d="M420 200 L470 200 L520 450 L450 450 Z"/><path d="M560 200 L590 200 L660 450 L610 450 Z"/></g>
-              <g fill="#bfeaff">
-                <circle class="bub" cx="452" cy="420" r="4"/>
-                <circle class="bub" style="animation-delay:-2.2s" cx="486" cy="436" r="2.6"/>
-                <circle class="bub" style="animation-delay:-4.1s" cx="586" cy="428" r="3.4"/>
-                <circle class="bub" style="animation-delay:-1.2s" cx="640" cy="440" r="2.2"/>
-                <circle class="bub" style="animation-delay:-5.3s" cx="700" cy="418" r="3"/>
-              </g>
-              <path d="M0 450 L0 196 Q90 178 190 188 L268 196 L262 236 Q236 262 244 300 Q252 344 226 380 Q206 412 214 450 Z" fill="#e3c491"/>
-              <path d="M214 450 Q206 412 226 380 Q252 344 244 300 Q236 262 262 236 L262 300 Q300 330 296 380 Q292 424 306 450 Z" fill="#0a4a6e" opacity=".55"/>
-              <path d="M800 300 Q700 268 648 306 Q606 336 622 372 Q600 402 640 424 Q720 452 800 430 Z" fill="#04121f"/>
-              <path d="M648 306 Q700 330 770 322 L742 344 L770 344 L736 362 L764 366 L724 380 Q676 372 648 306Z" fill="#eafcff"/>
-              <circle cx="706" cy="330" r="7" fill="#ffb84d"/>
-              <path d="M306 428 L392 300" stroke="#5a4632" stroke-width="4" stroke-linecap="round"/>
-              <path d="M392 300 Q560 250 668 330" stroke="#dff6ff" stroke-width="1.6" fill="none" opacity=".85"/>
-              <rect y="380" width="800" height="70" fill="url(#fadeB3)"/>
-            </svg>
-            <figcaption><b>World 01 — Fishing Beach <span class="chip live">Live</span></b>
-              A waterline cutaway: calm sand above, a giant beast rising to his hook below, and the buddy blissfully unaware in his chair on the cliff. The first Daily Refresh set.</figcaption>
-          </figure>
-        </article>
+      <figure class="world">
+        <div class="frame bleed" data-label="WORLD 01 · FISHING BEACH">
+          <img src="media/world-beach.jpg" alt="Fishing Beach: the buddy in his chair above a waterline cutaway, a giant beast rising to his hook" onerror="this.closest('.frame').classList.add('noimg')">
+          <div class="world-tag"><span>World 01 — Fishing Beach</span><em class="chip live">Live</em></div>
+        </div>
+        <figcaption>A waterline cutaway. Calm sand above; below, something enormous rising to his hook. He has no idea. The first Daily Refresh set — chair, cliff and beast composed around where he sits.</figcaption>
+      </figure>
 
-        <article class="panel world-card">
-          <figure>
-            <svg viewBox="0 0 800 450" role="img" aria-label="Moon crater terrace with Earth overhead">
-              <defs>
-                <radialGradient id="earthG3" cx="38%" cy="34%" r="80%">
-                  <stop offset="0%" stop-color="#bfe9ff"/><stop offset="45%" stop-color="#3f9be0"/>
-                  <stop offset="100%" stop-color="#144a86"/>
-                </radialGradient>
-                <linearGradient id="regG3" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#9aa3ad"/><stop offset="55%" stop-color="#565e66"/>
-                  <stop offset="100%" stop-color="#23272c"/>
-                </linearGradient>
-                <linearGradient id="fadeB4" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#000" stop-opacity="0"/>
-                  <stop offset="100%" stop-color="#000" stop-opacity=".88"/>
-                </linearGradient>
-              </defs>
-              <rect width="800" height="450" fill="#020409"/>
-              <g fill="#cfeeff">
-                <circle class="tw" cx="40" cy="40" r="1.6"/><circle class="tw" style="animation-delay:-1.4s" cx="210" cy="35" r="1.4"/>
-                <circle class="tw" style="animation-delay:-2.8s" cx="380" cy="28" r="1.5"/><circle class="tw" style="animation-delay:-.7s" cx="120" cy="90" r="1.1"/>
-                <circle class="tw" style="animation-delay:-3.5s" cx="300" cy="70" r="1"/><circle class="tw" style="animation-delay:-2s" cx="90" cy="160" r="1"/>
-                <circle class="tw" style="animation-delay:-4.2s" cx="760" cy="60" r="1.4"/><circle class="tw" style="animation-delay:-1.9s" cx="520" cy="150" r="1.1"/>
-                <circle class="tw" style="animation-delay:-.4s" cx="660" cy="230" r="1"/><circle class="tw" style="animation-delay:-3s" cx="240" cy="200" r="1.2"/>
-              </g>
-              <circle class="earth-glow" cx="648" cy="102" r="86" fill="#3f9be0" opacity=".14"/>
-              <circle cx="648" cy="102" r="64" fill="url(#earthG3)"/>
-              <path d="M610 62 q22-14 40 2 q-16 10-14 22 q-20 2-30-10 q-4-8 4-14Z" fill="#57b06a" opacity=".8"/>
-              <path d="M636 128 q26-6 34 12 q-14 14-34 8 q-12-10 0-20Z" fill="#57b06a" opacity=".75"/>
-              <path d="M470 452 L470 348 Q560 322 660 330 Q760 338 800 318 L800 452 Z" fill="url(#regG3)"/>
-              <path d="M0 452 L0 336 Q120 322 250 330 Q400 338 470 348 L470 452 Z" fill="url(#regG3)"/>
-              <path d="M470 348 Q560 322 660 330 Q760 338 800 318 L800 340 Q700 366 590 362 Q510 360 470 366 Z" fill="#14171a" opacity=".55"/>
-              <g stroke="#cfd8de" stroke-width="3" fill="#8b959e">
-                <rect x="520" y="292" width="30" height="22" rx="3"/>
-                <path d="M524 314 L512 338 M546 314 L556 338" stroke-linecap="round"/>
-                <circle cx="535" cy="284" r="4" fill="#ffb84d" stroke="none">
-                  <animate attributeName="opacity" values="1;.15;1" dur="2.6s" repeatCount="indefinite"/>
-                </circle>
-              </g>
-              <rect y="380" width="800" height="70" fill="url(#fadeB4)"/>
-            </svg>
-            <figcaption><b>World 02 — The Moon <span class="chip live">Live</span></b>
-              A crater-rim terrace, Earth hanging overhead, a lander beacon blinking in the mid-distance. He stargazes, checks his star chart, waves at home — then dozes off.</figcaption>
-          </figure>
-        </article>
+      <figure class="world">
+        <div class="frame bleed" data-label="WORLD 02 · THE MOON">
+          <img class="pos-left" src="media/world-moon.jpg" alt="The Moon world, captured live: the buddy at his telescope" onerror="this.closest('.frame').classList.add('noimg')">
+          <div class="world-tag"><span>World 02 — The Moon</span><em class="chip live">Live</em></div>
+        </div>
+        <figcaption>A crater-rim terrace under a full Earth. He stargazes, checks his star chart, waves at home — then dozes off. Captured live on the machine he lives on.</figcaption>
+      </figure>
 
-        <article class="panel world-card lab">
-          <figure>
-            <svg viewBox="0 0 800 450" role="img" aria-label="Volcano world, in the lab">
-              <rect width="800" height="450" fill="#0b0714"/>
-              <g fill="#cfeeff"><circle class="tw" cx="90" cy="60" r="1.5"/><circle class="tw" style="animation-delay:-2s" cx="300" cy="40" r="1.2"/><circle class="tw" style="animation-delay:-1s" cx="690" cy="80" r="1.4"/></g>
-              <path d="M240 450 L400 190 L560 450 Z" fill="#1d1626"/>
-              <path d="M368 226 L400 190 L432 226 L416 240 L400 228 L384 240 Z" fill="#ff7a3c"/>
-              <path d="M392 240 Q400 320 388 450" stroke="#ff7a3c" stroke-width="7" fill="none" opacity=".75"/>
-              <path d="M0 450 L800 450 L800 410 Q600 388 400 404 Q200 420 0 406 Z" fill="#120c1c"/>
-              <circle cx="402" cy="168" r="7" fill="#ffb84d" opacity=".85"/>
-              <circle cx="386" cy="146" r="5" fill="#ffb84d" opacity=".55"/>
-              <circle cx="414" cy="122" r="4" fill="#ffb84d" opacity=".35"/>
-            </svg>
-            <figcaption><b>World 03 — Volcano <span class="chip planned">In the lab</span></b>
-              An island volcano at dusk, lava river below the rim. The world Jeff woke up to on vacation day one.</figcaption>
-          </figure>
-        </article>
-
-        <article class="panel world-card lab">
-          <figure>
-            <svg viewBox="0 0 800 450" role="img" aria-label="Coral reef world, in the lab">
-              <defs><linearGradient id="reefG" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0a5d7d"/><stop offset="100%" stop-color="#03263c"/>
-              </linearGradient></defs>
-              <rect width="800" height="450" fill="url(#reefG)"/>
-              <g fill="#7fd4ff" opacity=".10"><path d="M140 0 L190 0 L260 450 L180 450 Z"/><path d="M430 0 L460 0 L560 450 L480 450 Z"/></g>
-              <g fill="#bfeaff"><circle class="bub" cx="240" cy="420" r="4"/><circle class="bub" style="animation-delay:-3s" cx="520" cy="436" r="3"/><circle class="bub" style="animation-delay:-1.4s" cx="640" cy="410" r="2.4"/></g>
-              <path d="M0 450 L0 396 Q200 372 420 388 Q640 402 800 384 L800 450 Z" fill="#0a3a52"/>
-              <g stroke="#ff8fb2" stroke-width="6" fill="none" stroke-linecap="round">
-                <path d="M180 402 v-34 M180 382 l-16-12 M180 376 l16-14"/>
-                <path d="M620 408 v-28 M620 390 l-13-10 M620 386 l13-11"/>
-              </g>
-              <path d="M330 300 q26-16 52 0 q-26 14-52 0Z" fill="#ffb84d"/>
-              <path d="M470 250 q22-13 44 0 q-22 12-44 0Z" fill="#4dffa6" opacity=".85"/>
-            </svg>
-            <figcaption><b>World 04 — Coral Reef <span class="chip planned">In the lab</span></b>
-              Under the waterline, where the fishing beach's beast came from. A reef wall, light rays, and very good neighbours.</figcaption>
-          </figure>
-        </article>
+      <div class="lab-row">
+        <div class="frame lab" data-label="WORLD 03 · VOLCANO"><span class="lab-note">In the lab — an island volcano at dusk, a lava river below the rim.</span></div>
+        <div class="frame lab" data-label="WORLD 04 · CORAL REEF"><span class="lab-note">In the lab — under the waterline, where the beast came from.</span></div>
       </div>
 
-      <div class="panel cycle-panel">
-        <div class="cp-head"><span class="kicker">The nightly cycle</span><span class="cp-note">HOW A WORLD ARRIVES</span></div>
-        <div class="cycle">
-          <div class="step"><div class="n">21:30 · NIGHTLY</div><h4>A world is designed</h4><p>Theme picked, poses and wallpaper composed together — buddy and background as one scene.</p></div>
-          <div class="step"><div class="n">OVERNIGHT</div><h4>Frames swap quietly</h4><p>The new set moves in while the machine sleeps. Exactly one buddy, always — the set replaces him, never doubles him.</p></div>
-          <div class="step"><div class="n">10:05 · MORNING</div><h4>The world lands</h4><p>The wallpaper applies as the day opens. First thing you see: where he is today, and what he's up to.</p></div>
-          <div class="step"><div class="n">ALL DAY</div><h4>He lives in it</h4><p>Sixty-second ambient cycles — long holds, slow eases, no loop you can catch. Around him, hourly worlds keep the desktop alive.</p></div>
+      <div class="cycle">
+        <div class="sec-head"><div class="overline">The nightly cycle</div><h3>How a world arrives</h3></div>
+        <div class="steps">
+          <div class="step"><span>21:30</span><h4>Designed</h4><p>Theme, poses and wallpaper composed together — buddy and background as one scene.</p></div>
+          <div class="step"><span>Night</span><h4>Swapped</h4><p>The new set moves in while the machine sleeps. Exactly one buddy, always.</p></div>
+          <div class="step"><span>10:05</span><h4>Landed</h4><p>The wallpaper applies as the day opens. First thing you see: where he is today.</p></div>
+          <div class="step"><span>All day</span><h4>Lived in</h4><p>Sixty-second ambient cycles — long holds, slow eases, no loop you can catch.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- ========== VIEW: EXPEDITIONS ========== -->
+    <!-- ========== SYSTEMS ========== -->
+    <section class="view" id="view-systems">
+      <header class="view-head">
+        <div class="overline">He Sees · The built-in systems</div>
+        <h2>The machine room.</h2>
+        <p>Real software, running today, on the machine he lives on. Every image in this view is a capture from that machine — nothing here is a mockup.</p>
+      </header>
+
+      <div class="sys-feature">
+        <figure class="frame shot" data-label="GIZMO://TASK-MANAGER">
+          <img src="media/sys-tm.jpg" alt="GIZMO://TASK-MANAGER expanded: agent jobs, services, system vitals dials" onerror="this.closest('.frame').classList.add('noimg')">
+        </figure>
+        <div class="sys-copy">
+          <div class="overline">System 01</div>
+          <h3>GIZMO://TASK-MANAGER</h3>
+          <p>Every headless job he runs — render queues, local models, agent work — listed, watched, and killable, next to the services he depends on. Windows and Linux rows in one table. Below the crew: the cost of the crew, live.</p>
+          <ul class="spec-list">
+            <li><span>Refresh</span><b>2 seconds</b></li>
+            <li><span>Vitals</span><b>CPU · RAM · GPU · Load</b></li>
+            <li><span>Thermals</span><b>Real sensors, per core</b></li>
+            <li><span>Control</span><b>Kill · Stop · Start</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="sys-band">
+        <div class="frame band" data-label="TASK-MANAGER · MINI">
+          <img src="media/sys-tm-mini.jpg" alt="Task-Manager MINI: four ghosted vitals dials and nothing else" onerror="this.closest('.frame').classList.add('noimg')">
+        </div>
+        <figcaption><b>Task-Manager MINI</b> — the same vitals, ghosted down to a strip of dials. It floats over work; a double-click brings the room back.</figcaption>
+      </figure>
+
+      <div class="sys-duo">
+        <figure class="sys-item">
+          <div class="frame shot" data-label="GIZMO://CHAT">
+            <img src="media/sys-chat.jpg" alt="GIZMO://CHAT — the buddy's own chat window" onerror="this.closest('.frame').classList.add('noimg')">
+          </div>
+          <figcaption><b>GIZMO://CHAT</b><span>His own window, placed where it fits — never over him. The bubble flips above or below; he stays exactly where he was put.</span></figcaption>
+        </figure>
+        <figure class="sys-item">
+          <div class="frame shot" data-label="ICON SPACE">
+            <img src="media/sys-iconspace.jpg" alt="Icon Space: a floating terminal of app tiles on five depth layers" onerror="this.closest('.frame').classList.add('noimg')">
+          </div>
+          <figcaption><b>Icon Space</b><span>The start bar, rebuilt as floating terminals on five depth layers — draggable, swappable, alive with ambient data.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="sys-duo">
+        <div class="frame lab tall" data-label="NET://UPLINK"><span class="lab-note">Expanded — the live connection table: every socket, its owning process, SSH and Tailscale tagged. Real data only. <i>Capture pending.</i></span></div>
+        <div class="frame lab tall" data-label="NET://UPLINK · MINI"><span class="lab-note">Mini — two cinematic speed dials, DOWN and UP, with session totals. No box, no background. <i>Capture pending.</i></span></div>
+      </div>
+    </section>
+
+    <!-- ========== EXPEDITIONS ========== -->
     <section class="view" id="view-expeditions">
       <header class="view-head">
-        <div>
-          <div class="kicker">He Explores With You · For kids</div>
-          <h2 data-parent="The desktop becomes the field trip." data-kid="Your desktop becomes the field trip!">The desktop becomes the field trip.</h2>
-        </div>
-        <p class="view-sub" data-parent="Expeditions aim the Daily Refresh mechanic at learning. He travels somewhere real; the desktop becomes that place; and the day turns into a gentle mystery your child solves with him." data-kid="Expeditions are adventures! HoloPal zooms off to a REAL place — a volcano, a coral reef, ancient Rome, outer space — and your whole desktop goes with him. Then the mystery starts: postcards, clues, and cool facts all day long… and YOU get to guess where he is.">Expeditions aim the Daily Refresh mechanic at learning. He travels somewhere real; the desktop becomes that place; and the day turns into a gentle mystery your child solves with him.</p>
+        <div class="overline">He Explores With You · For kids</div>
+        <h2 data-parent="The desktop becomes the field trip." data-kid="The desktop becomes the field trip.">The desktop becomes the field trip.</h2>
+        <p data-parent="Expeditions aim the Daily Refresh at learning. He travels somewhere real; the desktop becomes that place; and the day turns into a gentle mystery a child solves with him — curiosity first, facts as the prize." data-kid="He zooms off to a real place — a volcano, a reef, ancient Rome, the Moon — and the whole desktop goes with him. Then the mystery starts: postcards, clues and facts, all day long.">Expeditions aim the Daily Refresh at learning. He travels somewhere real; the desktop becomes that place; and the day turns into a gentle mystery a child solves with him — curiosity first, facts as the prize.</p>
       </header>
 
-      <div class="exp-grid">
-        <div class="panel dayplay">
-          <div class="dp-head">
-            <h3>A Day of an Expedition</h3>
-            <button type="button" class="dp-play" id="dpPlay">▶ Play the day</button>
-            <div class="dp-bar"><i id="dpBar"></i></div>
-          </div>
-          <div class="dp-stage" id="dpStage" aria-live="polite"></div>
-          <div class="dp-caption" id="dpCaption">A whole expedition day in about twenty seconds — morning postcard to parent recap. Press play.</div>
-          <div class="dp-dots" id="dpDots"></div>
+      <figure class="world">
+        <div class="frame bleed" data-label="EXPEDITIONS · POSTCARD № 1">
+          <img src="media/exp-postcard.jpg" alt="A child receives a holographic postcard from NexPal — Greetings from Tokyo" onerror="this.closest('.frame').classList.add('noimg')">
+          <div class="world-tag"><span>Expeditions</span><em class="chip planned">In development</em></div>
         </div>
+        <figcaption>The postcard is the unit of wonder: one destination, one day, a trail of clues a kid can hold in their head.</figcaption>
+      </figure>
 
-        <div class="panel demo">
-          <h3>Try the guessing game</h3>
-          <p class="demo-sub">A tiny demo expedition. Three postcards, one destination. Where is he?</p>
-          <div class="postcard" id="postcard">
-            <div class="stamp">HOLOPAL<br>EXPEDITIONS<br>✈ AIR MAIL</div>
-            <div class="clue"><small id="clueLabel">POSTCARD № 1 · MORNING</small><span id="clueText"></span></div>
-            <div class="guess-row" id="guessRow"></div>
-            <div class="verdict" id="verdict"></div>
-            <button class="next" id="nextClue">Next postcard →</button>
-          </div>
-          <p class="demo-note">Demo destination — the real game is played live, on a kid's own desktop.</p>
-        </div>
+      <div class="steps six">
+        <div class="step"><span>07:00</span><h4>Postcard № 1</h4><p>A new world fades in. One clue. Where is he today?</p></div>
+        <div class="step"><span>Day</span><h4>Fact drips</h4><p>Small, true, scene-tied facts — one bubble at a time.</p></div>
+        <div class="step"><span>13:00</span><h4>A bolder clue</h4><p>Postcard № 2 narrows it down. Wrong guesses teach too.</p></div>
+        <div class="step"><span>15:00</span><h4>The guess</h4><p>Three cities. One explorer. The day waits for an answer.</p></div>
+        <div class="step"><span>16:30</span><h4>Teach-back</h4><p>The kid tells him what they learned. He is all ears.</p></div>
+        <div class="step"><span>19:00</span><h4>Recap + badge</h4><p>Parents get “what we explored.” Explorers get the badge.</p></div>
+      </div>
 
-        <div class="panel exp-card">
-          <h4>Fact Drips</h4>
-          <p>Bubble-sized facts and history, tied to the scene, spread across the day — following the kid's curiosity, never a firehose. Curated and source-checked, never raw-generated.</p>
-          <div class="tk-stack" id="tkStack"></div>
+      <div class="demo">
+        <div class="demo-copy">
+          <div class="overline">Try it</div>
+          <h3>The guessing game, in miniature</h3>
+          <p>Three postcards, one destination. This is the demo — the real game is played live, on a kid's own desktop.</p>
         </div>
+        <div class="postcard" id="postcard">
+          <div class="pc-head"><span id="clueLabel">POSTCARD № 1 · MORNING</span><span>NEXPAL EXPEDITIONS</span></div>
+          <p class="pc-clue" id="clueText"></p>
+          <div class="guess-row" id="guessRow"></div>
+          <div class="verdict" id="verdict"></div>
+          <button type="button" class="next" id="nextClue">Next postcard</button>
+        </div>
+      </div>
 
-        <div class="panel exp-card">
-          <h4>Teach-Back</h4>
-          <p>After the reveal, the kid tells the buddy what they learned. He reacts, he celebrates — a co-learner, not a lecturer. Kids remember what they teach.</p>
-          <h4 class="second">Journey Badges</h4>
-          <p>Completed expeditions earn badges that feed the wider learning journey — a natural bridge into Stem Nexus pathways.</p>
-        </div>
+      <div class="trio">
+        <div><span>01</span><h4>Fact Drips</h4><p>Bubble-sized facts and history, tied to the scene, spread across the day. Curated and source-checked — never raw-generated.</p></div>
+        <div><span>02</span><h4>Teach-Back</h4><p>After the reveal, the child teaches the buddy. A co-learner, not a lecturer — kids remember what they teach.</p></div>
+        <div><span>03</span><h4>Journey Badges</h4><p>Completed expeditions earn badges that feed the wider learning journey — a bridge into Stem Nexus pathways.</p></div>
       </div>
     </section>
 
-    <!-- ========== VIEW: FAMILY ========== -->
+    <!-- ========== FAMILY ========== -->
     <section class="view" id="view-family">
       <header class="view-head">
-        <div>
-          <div class="kicker">The Life Layer · Parent Compass</div>
-          <h2 data-parent="Part of the family's life." data-kid="He's part of the family!">Part of the family's life.</h2>
-        </div>
-        <p class="view-sub" data-parent="A reminder can be a notification. Or it can be a friend who shows up — in a party hat, on the morning it matters. The Life Layer is the second; Parent Compass keeps parents in charge of all of it." data-kid="Birthdays, first days, big games, grandma visiting — HoloPal doesn't just remind you. He SHOWS UP, in a party hat, right on your desktop. And your grown-ups steer everything.">A reminder can be a notification. Or it can be a friend who shows up — in a party hat, on the morning it matters. The Life Layer is the second; Parent Compass keeps parents in charge of all of it.</p>
+        <div class="overline">The Life Layer · Parent Compass</div>
+        <h2 data-parent="Part of the family's life." data-kid="Part of the family's life.">Part of the family's life.</h2>
+        <p data-parent="A reminder can be a notification. Or it can be a friend who shows up — in a party hat, on the morning it matters. Parent Compass keeps parents in charge of all of it." data-kid="Birthdays, first days, big games — he doesn't just remind you. He shows up. And your grown-ups steer everything.">A reminder can be a notification. Or it can be a friend who shows up — in a party hat, on the morning it matters. Parent Compass keeps parents in charge of all of it.</p>
       </header>
 
-      <div class="fam-grid">
-        <div class="panel fam-card" id="lifeCard">
-          <div class="p-sub">The Life Layer</div>
-          <h3>He shows up for the big days</h3>
-          <p>Birthdays, family events, holidays, first-day-of-school, milestones — the buddy marks them with scenes and joins in. He doesn't just know the date; he's part of the day. Parent-fed calendar only — the family decides what he knows.</p>
-          <ul class="fam-list">
-            <li><b>Birthdays</b><span>The desktop becomes a party at breakfast.</span></li>
-            <li><b>First days &amp; milestones</b><span>Scenes and send-offs for the days that feel big to a kid.</span></li>
-            <li><b>Holidays &amp; family events</b><span>Marked the family's way, on the family's calendar.</span></li>
-          </ul>
-          <button type="button" class="mini-btn" id="bdayBtn">Preview a birthday</button>
-          <p class="bday-line" id="bdayLine"></p>
-          <div class="confetti-box" id="confettiBox" aria-hidden="true"></div>
-        </div>
+      <div class="fam-duo">
+        <figure class="world">
+          <div class="frame bleed" data-label="THE LIFE LAYER">
+            <img src="media/fam-birthday.jpg" alt="NexPal in a party hat beside a birthday cake on the family desk" onerror="this.closest('.frame').classList.add('noimg')">
+            <div class="world-tag"><span>The Life Layer</span><em class="chip planned">In development</em></div>
+          </div>
+          <figcaption><b>He shows up for the big days.</b> Birthdays, first days, milestones — marked with scenes, on the family's own calendar. Parent-fed, always: the family decides what he knows.</figcaption>
+        </figure>
+        <figure class="world">
+          <div class="frame bleed" data-label="PARENT COMPASS">
+            <img src="media/fam-parents.jpg" alt="A parent and child at the screen together, NexPal waving from the display" onerror="this.closest('.frame').classList.add('noimg')">
+            <div class="world-tag"><span>Parent Compass</span><em class="chip planned">In development</em></div>
+          </div>
+          <figcaption><b>Parents hold the map.</b> Themes and destinations approved before he travels; a weekly “what we explored” recap; learning goals set by the family.</figcaption>
+        </figure>
+      </div>
 
-        <div class="panel fam-card">
-          <div class="p-sub">Parent Compass</div>
-          <h3>Parents hold the map</h3>
-          <p>Every expedition is chosen, approved, and reviewed by a parent. Compass is the control room — calm, legible, and entirely in charge.</p>
-          <ul class="fam-list">
-            <li><b>Choose &amp; approve themes</b><span>Destinations, topics, and age band — approved before he travels.</span></li>
-            <li><b>Weekly recap</b><span>“What we explored” — the places, the facts, the badges, in one page.</span></li>
-            <li><b>Learning goals</b><span>Set the direction; he designs the days around it.</span></li>
-            <li><b>Quiet hours</b><span>He fishes quietly during homework, dinner, and sleep.</span></li>
-          </ul>
-        </div>
+      <ul class="spec-rows">
+        <li><span>Approve</span><p>Destinations, topics and age band — approved before he travels.</p></li>
+        <li><span>Recap</span><p>“What we explored” — the places, the facts, the badges. One page, weekly.</p></li>
+        <li><span>Goals</span><p>Set the direction; he designs the days around it.</p></li>
+        <li><span>Quiet hours</span><p>He fishes quietly during homework, dinner and sleep.</p></li>
+      </ul>
 
-        <div class="panel fam-card trust-card">
-          <div class="p-sub">The principles</div>
-          <h3>Built on trust, on purpose</h3>
-          <div class="principle"><b>Curated, never raw-generated</b><p>Every fact is curated and source-checked before it reaches a child. A buddy who teaches a wrong fact is worse than none.</p></div>
-          <div class="principle"><b>Kid data stays parent-owned</b><p>Birthdays, events, and milestones live with the family — COPPA-aligned, the same family rules as Skynet Nexus.</p></div>
-          <div class="principle"><b>Glanceable, not addictive</b><p>Designed for moments of wonder between real life — never engagement-maximizing screen time.</p></div>
+      <div class="principles">
+        <div class="sec-head"><div class="overline">The principles</div><h3>Built on trust, on purpose</h3></div>
+        <div class="trio">
+          <div><span>01</span><h4>Curated, never raw-generated</h4><p>Every fact is curated and source-checked before it reaches a child. A buddy who teaches a wrong fact is worse than none.</p></div>
+          <div><span>02</span><h4>Kid data stays parent-owned</h4><p>Birthdays, events and milestones live with the family — COPPA-aligned, the same family rules as Skynet Nexus.</p></div>
+          <div><span>03</span><h4>Glanceable, not addictive</h4><p>Designed for moments of wonder between real life — never engagement-maximizing screen time.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- ========== VIEW: STUDIO ========== -->
+    <!-- ========== STUDIO ========== -->
     <section class="view" id="view-studio">
       <header class="view-head">
-        <div>
-          <div class="kicker">Add Interactive Studio</div>
-          <h2>The system, the road, the model.</h2>
-        </div>
-        <p class="view-sub">HoloPal is an Add Interactive Studio product — sibling of Stem Nexus and Skynet Nexus. Statuses on this page are honest: Live means running on a real machine today.</p>
+        <div class="overline">Add Interactive Studio</div>
+        <h2>The system, the road, the model.</h2>
+        <p>NexPal is an Add Interactive Studio product — sibling of Stem Nexus and Skynet Nexus. Statuses here are honest: Live means running on a real machine today.</p>
       </header>
 
-      <div class="studio-grid">
-        <div class="studio-main">
-          <div class="panel">
-            <div class="cp-head"><span class="kicker">The six pillars</span><span class="cp-note">SPEC GRID</span></div>
-            <div class="pillars">
-              <article class="pillar"><div class="p-sub">01 · He Sees</div>
-                <ul>
-                  <li><b>System vitals awareness</b><span class="chip live">Live</span></li>
-                  <li><b>Visible agent work</b><span class="chip live">Live</span></li>
-                  <li><b>NET://UPLINK terminal</b><span class="chip live">Live</span></li>
-                </ul></article>
-              <article class="pillar"><div class="p-sub">02 · He Talks</div>
-                <ul>
-                  <li><b>Separate chat window</b><span class="chip building">Building</span></li>
-                  <li><b>Minute-long ambient animation</b><span class="chip building">Building</span></li>
-                  <li><b>Lip-sync performance</b><span class="chip live">Live</span></li>
-                  <li><b>Voice in / voice out</b><span class="chip planned">Planned</span></li>
-                </ul></article>
-              <article class="pillar"><div class="p-sub">03 · He Lives</div>
-                <ul>
-                  <li><b>Daily Refresh</b><span class="chip live">Live</span></li>
-                  <li><b>Gizmo World wallpapers</b><span class="chip live">Live</span></li>
-                  <li><b>Theme packs &amp; worlds store</b><span class="chip planned">Planned</span></li>
-                </ul></article>
-              <article class="pillar"><div class="p-sub">04 · He's Proactive</div>
-                <ul>
-                  <li><b>Morning brief, walked over</b><span class="chip planned">Planned</span></li>
-                  <li><b>Reminders he carries</b><span class="chip planned">Planned</span></li>
-                  <li><b>Focus mode</b><span class="chip planned">Planned</span></li>
-                  <li><b>Smart notifications</b><span class="chip planned">Planned</span></li>
-                </ul></article>
-              <article class="pillar"><div class="p-sub">05 · The Suite</div>
-                <ul>
-                  <li><b>Icon Space</b><span class="chip live">Live</span></li>
-                  <li><b>Gauges — his health</b><span class="chip live">Live</span></li>
-                  <li><b>Living Desktop bundle</b><span class="chip planned">Planned</span></li>
-                </ul></article>
-              <article class="pillar"><div class="p-sub">06 · He Explores With You</div>
-                <ul>
-                  <li><b>Expeditions (Vacation Mode)</b><span class="chip planned">Planned</span></li>
-                  <li><b>Clue Postcards &amp; Guessing Game</b><span class="chip planned">Planned</span></li>
-                  <li><b>Fact Drips · Teach-Back · Life Layer</b><span class="chip planned">Planned</span></li>
-                  <li><b>Parent Compass · Journey Badges</b><span class="chip planned">Planned</span></li>
-                </ul></article>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="cp-head"><span class="kicker">Business model</span><span class="cp-note">SOLD LIKE A COMPANION</span></div>
-            <div class="biz">
-              <div class="biz-item"><h4>The Buddy</h4><p>One-time purchase. The companion, the suite, the worlds engine — yours outright.</p><div class="price">PRICE · TBD — JEFF'S CALL</div></div>
-              <div class="biz-item"><h4>Daily Refresh Club</h4><p>A fresh themed world every morning; Expeditions included at the family tier.</p><div class="price">PRICE · TBD — JEFF'S CALL</div></div>
-              <div class="biz-item"><h4>Theme Store</h4><p>Packs, outfits, voices and whole worlds, one at a time. No bundles you didn't ask for.</p><div class="price">PRICE · TBD — JEFF'S CALL</div></div>
-              <div class="biz-item"><h4>Creator Marketplace</h4><p>Creators sell their own buddy themes and keep their cut — the Stem Nexus philosophy, ported.</p><div class="price">SPLIT · TBD — JEFF'S CALL</div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel road-panel">
-          <div class="cp-head"><span class="kicker">Roadmap</span><span class="cp-note">ONE DESK → EVERY DESK</span></div>
-          <div class="road">
-            <div class="phase"><div class="ph">Phase 0 · Prototype</div>
-              <ul>
-                <li><span class="dot done"></span><div><b>Buddy live on the MSI</b><p>Holographic terminal skin locked; DONE is a holographic tablet.</p></div></li>
-                <li><span class="dot done"></span><div><b>First Daily Refresh sets</b><p>Fishing Beach and the Moon — buddy and world built as one scene.</p></div></li>
-                <li><span class="dot done"></span><div><b>Lip-sync proven locally</b><p>MuseTalk proven on an RTX 4070.</p></div></li>
-              </ul></div>
-            <div class="phase"><div class="ph">Phase 1 · V1 Polish</div>
-              <ul>
-                <li><span class="dot active"></span><div><b>Chat / avatar split</b><p>Chat in its own window; he never moves because of chat.</p></div></li>
-                <li><span class="dot active"></span><div><b>Minute-long animation pass</b><p>Every pose a one-minute subtle cycle.</p></div></li>
-                <li><span class="dot upcoming"></span><div><b>Packaging prep</b><p>Microsoft Store packaging alongside the indie launch.</p></div></li>
-              </ul></div>
-            <div class="phase"><div class="ph">Phase 2 · Voice</div>
-              <ul>
-                <li><span class="dot upcoming"></span><div><b>Voice in / voice out</b><p>Spoken conversation on the local lip-sync pipeline.</p></div></li>
-                <li><span class="dot upcoming"></span><div><b>Proactive layer</b><p>Brief walked over, reminders carried, focus mode.</p></div></li>
-              </ul></div>
-            <div class="phase"><div class="ph">Phase 3 · Store</div>
-              <ul>
-                <li><span class="dot upcoming"></span><div><b>Daily Refresh Club + theme store</b><p>Microsoft Store first.</p></div></li>
-              </ul></div>
-            <div class="phase"><div class="ph">Phase 4 · Marketplace</div>
-              <ul>
-                <li><span class="dot upcoming"></span><div><b>Creators sell buddy themes</b><p>Kid-safe review pipeline first.</p></div></li>
-                <li><span class="dot upcoming"></span><div><b>First Expedition pilot (kids)</b><p>One destination, one week, the full loop.</p></div></li>
-              </ul></div>
-            <div class="phase"><div class="ph">Phase 5 · Suite Launch</div>
-              <ul>
-                <li><span class="dot upcoming"></span><div><b>Living Desktop bundle</b><p>Buddy, worlds, Icon Space and gauges as one product.</p></div></li>
-              </ul></div>
-          </div>
-          <div class="studio-card">
-            <b>Add Interactive Studio</b>
-            <p>HoloPal is in active development. Features marked Planned are on the roadmap, not in the box — we'd rather show you the real board than a brochure.</p>
-          </div>
-        </div>
+      <div class="sec-head"><div class="overline">The six pillars</div><h3>Spec sheet</h3></div>
+      <div class="pillars">
+        <article class="pillar"><div class="p-sub">01 · He Sees</div>
+          <ul>
+            <li><b>System vitals awareness</b><span class="chip live">Live</span></li>
+            <li><b>Visible agent work</b><span class="chip live">Live</span></li>
+            <li><b>NET://UPLINK terminal</b><span class="chip live">Live</span></li>
+          </ul></article>
+        <article class="pillar"><div class="p-sub">02 · He Talks</div>
+          <ul>
+            <li><b>Separate chat window</b><span class="chip building">Building</span></li>
+            <li><b>Minute-long ambient animation</b><span class="chip building">Building</span></li>
+            <li><b>Lip-sync performance</b><span class="chip live">Live</span></li>
+            <li><b>Voice in / voice out</b><span class="chip planned">Planned</span></li>
+          </ul></article>
+        <article class="pillar"><div class="p-sub">03 · He Lives</div>
+          <ul>
+            <li><b>Daily Refresh</b><span class="chip live">Live</span></li>
+            <li><b>Gizmo World wallpapers</b><span class="chip live">Live</span></li>
+            <li><b>Theme packs &amp; worlds store</b><span class="chip planned">Planned</span></li>
+          </ul></article>
+        <article class="pillar"><div class="p-sub">04 · He's Proactive</div>
+          <ul>
+            <li><b>Morning brief, walked over</b><span class="chip planned">Planned</span></li>
+            <li><b>Reminders he carries</b><span class="chip planned">Planned</span></li>
+            <li><b>Focus mode</b><span class="chip planned">Planned</span></li>
+            <li><b>Smart notifications</b><span class="chip planned">Planned</span></li>
+          </ul></article>
+        <article class="pillar"><div class="p-sub">05 · The Suite</div>
+          <ul>
+            <li><b>Icon Space</b><span class="chip live">Live</span></li>
+            <li><b>Gauges — his health</b><span class="chip live">Live</span></li>
+            <li><b>Living Desktop bundle</b><span class="chip planned">Planned</span></li>
+          </ul></article>
+        <article class="pillar"><div class="p-sub">06 · He Explores With You</div>
+          <ul>
+            <li><b>Expeditions (Vacation Mode)</b><span class="chip planned">Planned</span></li>
+            <li><b>Clue Postcards &amp; Guessing Game</b><span class="chip planned">Planned</span></li>
+            <li><b>Fact Drips · Teach-Back · Life Layer</b><span class="chip planned">Planned</span></li>
+            <li><b>Parent Compass · Journey Badges</b><span class="chip planned">Planned</span></li>
+          </ul></article>
       </div>
+
+      <div class="sec-head"><div class="overline">Roadmap</div><h3>One desk → every desk</h3></div>
+      <div class="road">
+        <div class="phase"><span>Phase 0 · Prototype</span>
+          <ul>
+            <li><i class="dot done"></i><div><b>Buddy live on the MSI</b><p>Holographic terminal skin locked; DONE is a holographic tablet.</p></div></li>
+            <li><i class="dot done"></i><div><b>First Daily Refresh sets</b><p>Fishing Beach and the Moon — buddy and world built as one scene.</p></div></li>
+            <li><i class="dot done"></i><div><b>Lip-sync proven locally</b><p>MuseTalk proven on an RTX 4070.</p></div></li>
+          </ul></div>
+        <div class="phase"><span>Phase 1 · V1 Polish</span>
+          <ul>
+            <li><i class="dot active"></i><div><b>Chat / avatar split</b><p>Chat in its own window; he never moves because of chat.</p></div></li>
+            <li><i class="dot active"></i><div><b>Minute-long animation pass</b><p>Every pose a one-minute subtle cycle.</p></div></li>
+            <li><i class="dot"></i><div><b>Packaging prep</b><p>Microsoft Store packaging alongside the indie launch.</p></div></li>
+          </ul></div>
+        <div class="phase"><span>Phase 2 · Voice</span>
+          <ul>
+            <li><i class="dot"></i><div><b>Voice in / voice out</b><p>Spoken conversation on the local lip-sync pipeline.</p></div></li>
+            <li><i class="dot"></i><div><b>Proactive layer</b><p>Brief walked over, reminders carried, focus mode.</p></div></li>
+          </ul></div>
+        <div class="phase"><span>Phase 3 · Store</span>
+          <ul>
+            <li><i class="dot"></i><div><b>Daily Refresh Club + theme store</b><p>Microsoft Store first.</p></div></li>
+          </ul></div>
+        <div class="phase"><span>Phase 4 · Marketplace</span>
+          <ul>
+            <li><i class="dot"></i><div><b>Creators sell buddy themes</b><p>Kid-safe review pipeline first.</p></div></li>
+            <li><i class="dot"></i><div><b>First Expedition pilot (kids)</b><p>One destination, one week, the full loop.</p></div></li>
+          </ul></div>
+        <div class="phase"><span>Phase 5 · Suite Launch</span>
+          <ul>
+            <li><i class="dot"></i><div><b>Living Desktop bundle</b><p>Buddy, worlds, Icon Space and gauges as one product.</p></div></li>
+          </ul></div>
+      </div>
+
+      <div class="sec-head"><div class="overline">Business model</div><h3>Sold like a companion</h3></div>
+      <div class="biz">
+        <div class="biz-item"><h4>The Buddy</h4><p>One-time purchase. The companion, the suite, the worlds engine — yours outright.</p><div class="price">Price · TBD</div></div>
+        <div class="biz-item"><h4>Daily Refresh Club</h4><p>A fresh themed world every morning; Expeditions included at the family tier.</p><div class="price">Price · TBD</div></div>
+        <div class="biz-item"><h4>Theme Store</h4><p>Packs, outfits, voices and whole worlds, one at a time.</p><div class="price">Price · TBD</div></div>
+        <div class="biz-item"><h4>Creator Marketplace</h4><p>Creators sell their own buddy themes and keep their cut — the Stem Nexus philosophy, ported.</p><div class="price">Split · TBD</div></div>
+      </div>
+
+      <footer class="studio-foot">
+        <b>Add Interactive Studio</b>
+        <span>NexPal · Stem Nexus · Skynet Nexus — NEXUS: Networked Edge eXperience Uplifting Students.</span>
+      </footer>
     </section>
 
   </main>
