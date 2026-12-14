@@ -391,30 +391,34 @@
   renderClue();
 })();
 
-/* ---------- the film: explainer overlay ---------- */
+/* ---------- the films: poster overlays with graceful missing-file state ---------- */
 (function () {
-  const frame = document.getElementById('videoFrame');
-  const video = document.getElementById('explainer');
-  const overlay = document.getElementById('vOverlay');
-  const note = document.getElementById('vNote');
-  if (!frame || !video || !overlay) return;
-  let tried = false;
-  overlay.addEventListener('click', () => {
-    const p = video.play();
-    if (p && typeof p.then === 'function') {
-      p.then(() => { frame.classList.add('playing'); })
-       .catch(() => {
-         if (note) note.textContent = '▶ The film joins this page the moment it lands in the library.';
-       });
-    } else if (video.readyState >= 2) {
-      frame.classList.add('playing');
-    }
-    tried = true;
-  });
-  video.addEventListener('error', () => {
-    if (note && !tried) note.textContent = '▶ The film — 49 seconds, narrated by the buddy himself.';
-  }, true);
-  video.addEventListener('pause', () => {
-    if (video.currentTime === 0) frame.classList.remove('playing');
-  });
+  function setupFilm(frameId, videoId, overlayId, noteId, waitingNote) {
+    const frame = document.getElementById(frameId);
+    const video = document.getElementById(videoId);
+    const overlay = document.getElementById(overlayId);
+    const note = document.getElementById(noteId);
+    if (!frame || !video || !overlay) return;
+    let tried = false;
+    overlay.addEventListener('click', () => {
+      const p = video.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { frame.classList.add('playing'); })
+         .catch(() => { if (note) note.textContent = waitingNote; });
+      } else if (video.readyState >= 2) {
+        frame.classList.add('playing');
+      }
+      tried = true;
+    });
+    video.addEventListener('error', () => {
+      if (note && !tried) note.textContent = waitingNote;
+    }, true);
+    video.addEventListener('pause', () => {
+      if (video.currentTime === 0) frame.classList.remove('playing');
+    });
+  }
+  setupFilm('videoFrame', 'explainer', 'vOverlay', 'vNote',
+    '▶ The film joins this page the moment it lands in the library.');
+  setupFilm('videoFrame2', 'featuresVideo', 'vOverlay2', 'vNote2',
+    '▶ The systems film joins this page the moment it lands in the library.');
 })();
