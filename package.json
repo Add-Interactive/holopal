@@ -1,0 +1,1 @@
+{"description":"HoloPal — Give your Muse a body. A living desktop companion by Add Interactive Studio.","engines":{"node":">=18"},"license":"UNLICENSED","main":"server.js","name":"holopal","private":true,"scripts":{"start":"node server.js"},"version":"0.1.0"}
