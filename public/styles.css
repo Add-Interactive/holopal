@@ -239,10 +239,13 @@ body[data-mode="kids"] .mascot-bubble{border-color:rgba(255,184,77,.5)}
 .stat small .lg{color:var(--green)} .stat small .lb{color:var(--amber)} .stat small .lp{color:var(--cyan-soft)}
 
 /* film panel */
-.film-panel{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:28px;align-items:center}
+.film-panel{display:grid;gap:22px}
 .film-copy h2{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em;line-height:1.08;margin:8px 0 10px}
-.film-copy p{color:var(--muted);font-size:15px;max-width:30em}
-.film-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--faint);margin-top:16px}
+.film-copy p{color:var(--muted);font-size:15px;max-width:62em}
+.film-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.film-tile figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:11px;flex-wrap:wrap}
+.film-tile figcaption b{font-size:14.5px;letter-spacing:-.01em}
+.film-tile figcaption span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--faint)}
 .video-frame{
   position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#020608;
   border:1px solid var(--hair);
@@ -436,7 +439,7 @@ body[data-mode="kids"] .mascot-bubble{border-color:rgba(255,184,77,.5)}
   .content{overflow:visible}
   .view{padding:22px 18px 30px}
   .hero-panel{grid-template-columns:1fr;padding:24px}
-  .film-panel{grid-template-columns:1fr}
+  .film-grid{grid-template-columns:1fr}
   .world-grid,.exp-grid,.studio-grid{grid-template-columns:1fr}
   .dayplay{grid-row:auto}
   .stat-tiles{grid-template-columns:1fr}
