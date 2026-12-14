@@ -1,4 +1,28 @@
-// HoloPal site interactions — no dependencies.
+// HoloPal dashboard — no dependencies.
+
+/* ---------- view switching (the dashboard core) ---------- */
+(function () {
+  const btns = document.querySelectorAll('[data-view-target]');
+  const views = document.querySelectorAll('.view');
+  if (!btns.length || !views.length) return;
+  const content = document.querySelector('.content');
+  function show(name) {
+    if (!document.getElementById('view-' + name)) name = 'overview';
+    views.forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+    btns.forEach(b => b.classList.toggle('on', b.dataset.viewTarget === name));
+    if (content) content.scrollTop = 0;
+    if (window.location.hash !== '#' + name) {
+      history.replaceState(null, '', '#' + name);
+    }
+  }
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.viewTarget)));
+  document.querySelectorAll('[data-goto]').forEach(el => {
+    el.addEventListener('click', () => show(el.dataset.goto));
+  });
+  window.HoloPalShow = show;
+  const initial = (window.location.hash || '').replace('#', '');
+  if (initial && document.getElementById('view-' + initial)) show(initial);
+})();
 
 /* ---------- parents / kids mode toggle ---------- */
 (function () {
@@ -27,17 +51,18 @@
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, stars = [];
   function size() {
-    const hero = cv.parentElement;
-    W = cv.width = hero.offsetWidth;
-    H = cv.height = hero.offsetHeight;
-    const n = Math.min(130, Math.floor(W * H / 16000));
+    const host = cv.parentElement;
+    if (!host || !host.offsetWidth) return;
+    W = cv.width = host.offsetWidth;
+    H = cv.height = host.offsetHeight;
+    const n = Math.min(110, Math.floor(W * H / 18000));
     stars = [];
     for (let i = 0; i < n; i++) {
       stars.push({
         x: Math.random() * W, y: Math.random() * H,
-        r: Math.random() * 1.5 + 0.4,
-        vx: (Math.random() - 0.5) * 0.08, vy: Math.random() * 0.05 + 0.015,
-        ph: Math.random() * Math.PI * 2, sp: Math.random() * 0.012 + 0.004
+        r: Math.random() * 1.4 + 0.4,
+        vx: (Math.random() - 0.5) * 0.06, vy: Math.random() * 0.04 + 0.012,
+        ph: Math.random() * Math.PI * 2, sp: Math.random() * 0.01 + 0.003
       });
     }
   }
@@ -48,7 +73,7 @@
       s.x += s.vx; s.y += s.vy;
       if (s.y > H + 4) { s.y = -4; s.x = Math.random() * W; }
       if (s.x < -4) s.x = W + 4; if (s.x > W + 4) s.x = -4;
-      const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.ph));
+      const a = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(s.ph));
       ctx.globalAlpha = a;
       ctx.fillStyle = '#bfeaff';
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
@@ -61,7 +86,7 @@
   frame();
 })();
 
-/* ---------- live clock in the uplink bubble ---------- */
+/* ---------- live clock in the rail uplink ---------- */
 (function () {
   const el = document.getElementById('uClock');
   if (!el) return;
@@ -110,7 +135,7 @@
   setInterval(show, 4200);
 })();
 
-/* ---------- hero world switcher ---------- */
+/* ---------- scene viewport: world switcher ---------- */
 (function () {
   const btns = document.querySelectorAll('[data-world]');
   const scenes = document.querySelectorAll('#stage .scene');
@@ -131,7 +156,7 @@
     "Hi! I'm Gizmo — I live here. Click me, I wave back!",
     "This morning I woke up on the Moon. Tomorrow? A surprise.",
     "Psst — there's a beast under the fishing beach. Don't tell him.",
-    "I know 100+ facts about volcanoes. Want one? Scroll down!",
+    "I know 100+ facts about volcanoes. The Expeditions view has my favorites.",
     "Birthdays are my favorite. I NEVER forget a birthday.",
     "Every night a new world. Every morning: where am I?!",
     "Go on — press Play on the Expedition day. It's my favorite part."
@@ -150,7 +175,7 @@
     mascot.classList.add('waving');
     nextLine();
   });
-  setInterval(() => { if (!document.hidden) nextLine(); }, 8000);
+  setInterval(() => { if (!document.hidden) nextLine(); }, 9000);
 })();
 
 /* ---------- a day of an expedition: interactive player ---------- */
@@ -245,7 +270,7 @@
   function next() {
     if (idx >= steps.length - 1) { stop(); playBtn.textContent = '↻ Replay the day'; return; }
     go(idx + 1);
-    if (steps[idx].guess) { clearInterval(timer); timer = null; return; } // wait for the detective
+    if (steps[idx].guess) { clearInterval(timer); timer = null; return; }
     if (playing && !timer) timer = setInterval(next, 3000);
   }
   function stop() {
@@ -264,7 +289,7 @@
   paintDots();
 })();
 
-/* ---------- fact-drip ticker ---------- */
+/* ---------- fact-drip ticker (lives in the Fact Drips card) ---------- */
 (function () {
   const stack = document.getElementById('tkStack');
   if (!stack) return;
@@ -290,7 +315,7 @@
   setInterval(() => { if (!document.hidden) drip(); }, 3400);
 })();
 
-/* ---------- life layer: birthday confetti ---------- */
+/* ---------- life layer: birthday moment (Family view, this panel only) ---------- */
 (function () {
   const btn = document.getElementById('bdayBtn');
   const box = document.getElementById('confettiBox');
@@ -366,7 +391,7 @@
   renderClue();
 })();
 
-/* ---------- watch: explainer video overlay ---------- */
+/* ---------- the film: explainer overlay ---------- */
 (function () {
   const frame = document.getElementById('videoFrame');
   const video = document.getElementById('explainer');
@@ -379,7 +404,7 @@
     if (p && typeof p.then === 'function') {
       p.then(() => { frame.classList.add('playing'); })
        .catch(() => {
-         if (note) note.textContent = '🎬 Almost there — the explainer drops in at launch. This frame is saving its seat.';
+         if (note) note.textContent = '▶ The film joins this page the moment it lands in the library.';
        });
     } else if (video.readyState >= 2) {
       frame.classList.add('playing');
@@ -387,27 +412,9 @@
     tried = true;
   });
   video.addEventListener('error', () => {
-    if (note && !tried) note.textContent = '🎬 The full video drops in at launch — this frame is saving its seat.';
+    if (note && !tried) note.textContent = '▶ The film — 49 seconds, narrated by the buddy himself.';
   }, true);
   video.addEventListener('pause', () => {
     if (video.currentTime === 0) frame.classList.remove('playing');
   });
-})();
-
-/* ---------- scroll reveal ---------- */
-(function () {
-  const els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(e => e.classList.add('in'));
-    return;
-  }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) {
-        en.target.classList.add('in');
-        io.unobserve(en.target);
-      }
-    });
-  }, { threshold: 0.08 });
-  els.forEach(e => io.observe(e));
 })();
